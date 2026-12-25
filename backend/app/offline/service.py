@@ -396,8 +396,13 @@ class OfflineWorker:
                         "--file-allocation=none",
                         "--seed-time=0",
                         "--bt-save-metadata=true",
-                    "--dht-file-path=" + str(task_directory(state, identity) / "dht.dat"),
-                    "--dht-file-path6=" + str(task_directory(state, identity) / "dht6.dat"),
+                        *(
+                            ["--dht-entry-point=router.bittorrent.com:6881"]
+                            if task["kind"] in ("magnet", "torrent")
+                            else []
+                        ),
+                        "--dht-file-path=" + str(task_directory(state, identity) / "dht.dat"),
+                        "--dht-file-path6=" + str(task_directory(state, identity) / "dht6.dat"),
                         "--check-integrity=true",
                         "--follow-torrent=false",
                         "--follow-metalink=false",

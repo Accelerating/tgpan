@@ -24,6 +24,8 @@
 
 完整下载的文件保存于 `TGPAN_DATA_DIR/offline/<任务 ID>/contents/`，另保留种子及 aria2 续传控制文件。视频下载与本模块共用下载并发、离线容量和磁盘保留空间限制，详见[视频下载](videos.md)。离线容量独立于浏览器上传的 `TGPAN_TEMP_LIMIT`；转存时仍遵守公共上传临时空间限制。后台定期检查实际文件大小和磁盘可用空间，容量不足时停止任务并显示原因；这些检查不是操作系统硬配额，检查间隔内可能出现少量超额写入。
 
+磁力和 BT 任务使用独立的 DHT 缓存，通过 router.bittorrent.com 的 UDP 6881 端口发现初始节点。
+
 普通 HTTP/HTTPS 请求经过仅监听回环地址、带临时凭据的进程内转发器，对每次目标（包括重定向和 HTTPS CONNECT）检查解析地址，并连接已检查的数值 IP，禁止本机、内网和保留地址。BT 的 DHT、Peer 和 UDP tracker 属于直接的 P2P 流量，不经过 HTTP 转发器。aria2 不继承服务进程的 HTTP 代理变量，也不读取用户 aria2 配置或 netrc。Telegram 仍使用独立的 `TGPAN_PROXY_URL` 配置。
 
 ## 转存和本地清理
